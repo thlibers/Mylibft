@@ -16,6 +16,7 @@ SOURCES =    ft_atoi.c\
             ft_itoa.c\
             ft_memchr.c\
             ft_memcmp.c\
+            ft_isspace.c\
             ft_memcpy.c\
             ft_memmove.c\
             ft_memset.c\
@@ -23,8 +24,10 @@ SOURCES =    ft_atoi.c\
             ft_putendl_fd.c\
             ft_putnbr_fd.c\
             ft_putstr_fd.c\
+			ft_realloc.c\
             ft_split.c\
             ft_strchr.c\
+            ft_strcat.c\
 			ft_strcmp.c\
             ft_strdup.c\
             ft_striteri.c\
@@ -36,7 +39,9 @@ SOURCES =    ft_atoi.c\
             ft_strncmp.c\
             ft_strnstr.c\
             ft_strrchr.c\
+            ft_strtok.c\
             ft_strtrim.c\
+            ft_strisdigit.c\
             ft_substr.c\
             ft_tolower.c\
             ft_toupper.c\
@@ -50,6 +55,7 @@ SOURCES =    ft_atoi.c\
 			ft_lstnew.c\
             ft_lstsize.c\
 			ft_printf.c\
+			ft_fprintf.c\
             ft_printf_utils.c\
             ft_printf_utils2.c\
             get_next_line.c\
@@ -60,11 +66,11 @@ OBJETS = $(SOURCES:%.c=%.o)
 all : $(NAME)
 
 $(NAME):  $(OBJETS)
-	@echo "\033[34mmylibft compiling ....\033[0m"
+	@echo "\e[34mmylibft compiling ....\e[0m"
 	@ar rc $@ $^
 
 %.o: %.c 
-	@$(CC) -Wall -Wextra -Werror -o $@ -c $<
+	@$(CC) -Wall -Wextra -Werror -g3 -o $@ -c $<
 
 clean :
 	@$(RM) $(OBJETS)
